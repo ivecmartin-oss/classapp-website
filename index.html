@@ -2,39 +2,65 @@
 <html lang="sl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClassApp · Šolski spomini</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#172e3e;font:17px/1.6 system-ui,sans-serif}
-header,section,footer{width:min(88%,1130px);margin:auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:2vw}header{padding:24px 0;border-bottom:1px solid #ccd3cb}a,button{color:inherit;text-decoration:none;font:bold 15px system-ui;cursor:pointer}a:hover{text-decoration:underline}button{background:none;border:1px solid;border-radius:24px;padding:10px 15px}
-.logo{font-size:24px;letter-spacing:-1px}.logo:before{content:"";display:inline-block;width:21px;height:24px;background:#087060;border-radius:3px;box-shadow:-4px 3px #efa951;transform:rotate(-9deg);margin-right:12px;vertical-align:middle}
+*{box-sizing:border-box}body{margin:0;background:#F8F7F5;color:#0D1421;font:17px/1.6 system-ui,sans-serif}
+header,section,footer{width:min(88%,1130px);margin:auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:2vw}header{padding:24px 0;border-bottom:1px solid #d2d9e4}a,button{color:inherit;text-decoration:none;font:bold 15px system-ui;cursor:pointer}a:hover{text-decoration:underline}button{background:none;border:1px solid;border-radius:24px;padding:10px 15px}
+.logo{font-size:24px;letter-spacing:-1px}.logo:before{content:"";display:inline-block;width:21px;height:24px;background:#142F5C;border-radius:3px;box-shadow:-4px 3px #D96A45;transform:rotate(-9deg);margin-right:12px;vertical-align:middle}
 section{padding:6vw 0}.hero,.grid{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:4vw}
-h1,h2{font:700 clamp(46px,6.1vw,86px)/1.01 Georgia;letter-spacing:-.055em;margin:22px 0}em,small{color:#087060}small{font:bold 12px system-ui;letter-spacing:2px;text-transform:uppercase}p{max-width:45ch} .hero p{font-size:clamp(17px,1.5vw,21px)}
-.cta{display:inline-block;padding:16px 23px;background:#086555;color:white;border-radius:32px;margin-top:12px}
-svg{display:block;width:100%}.dark{background:#163749;color:white}.dark small{color:#ffcb78}
+h1,h2{font:700 clamp(46px,6.1vw,86px)/1.01 Georgia;letter-spacing:-.055em;margin:22px 0}em,small{color:#142F5C}small{font:bold 12px system-ui;letter-spacing:2px;text-transform:uppercase}p{max-width:45ch} .hero p{font-size:clamp(17px,1.5vw,21px)}
+.cta{display:inline-block;padding:16px 23px;background:#142F5C;color:white;border-radius:32px;margin-top:12px}
+svg{display:block;width:100%}.dark{background:#142F5C;color:white}.dark small{color:#ffb397}
 h2{font-size:clamp(36px,4.4vw,60px)}.grid{grid-template-columns:repeat(3,1fr);align-items:start;gap:3vw;margin-top:42px}
-article{border-top:1px solid #889e9f;padding-top:22px}h3{font-size:23px;margin:6px 0}article p{margin:0;opacity:.89}footer{border-top:1px solid #ccd3cb;padding:28px 0;font-size:14px}
+article{border-top:1px solid #899dbb;padding-top:22px}h3{font-size:23px;margin:6px 0}article p{margin:0;opacity:.89}footer{border-top:1px solid #d2d9e4;padding:28px 0;font-size:14px}
 @media(max-width:740px){nav a{display:none}.hero,.grid{grid-template-columns:1fr;gap:30px}section{padding:48px 0}.hero svg{max-width:440px;margin:auto}footer{flex-wrap:wrap}}
-.signin{display:inline-block;background:#086555;color:white;padding:11px 16px;border-radius:28px}
+.signin{display:inline-block;background:#142F5C;color:white;padding:11px 16px;border-radius:28px}
 @media(max-width:740px){header{flex-wrap:wrap}nav{display:contents}.signin{order:3;width:100%;text-align:center}}
+[hidden]{display:none!important}
+#gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 6%;background:radial-gradient(ellipse at 12% 10%,#fff 0%,transparent 52%),#EBF0FA}
+#gate form{width:min(100%,430px);padding:clamp(24px,5vw,42px);border-radius:24px;background:#fff;box-shadow:0 18px 50px #142f5c16}
+#gate h1{font:700 clamp(30px,5vw,38px)/1.14 Georgia;letter-spacing:-.04em;color:#142F5C;margin:30px 0 12px}
+#gate label{display:block;line-height:1.45;color:#485b78}
+#pin{margin-top:22px;width:100%;padding:12px 0;font:600 26px system-ui;letter-spacing:.6em;text-indent:.6em;text-align:center;border:1px solid #899dbb;border-radius:14px;background:#F8F7F5;color:#142F5C}
+#pin:focus-visible{outline:3px solid #557fbd;outline-offset:3px}
+#pin[aria-invalid=true]{border-color:#b13b45}
+#notice{color:#a32733;font-size:15px;margin:10px 0 0}
+#gate .cta{width:100%;border:0;margin-top:18px}
+#gate .logo{color:#142F5C;font-weight:750;font-size:21px}
+#gate .logo:before{margin-left:4px}
+#gate .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#gate .lang{font-size:14px;padding:9px 12px;color:#142F5C}
+.hero em{color:#142F5C;text-decoration:underline;text-decoration-color:#D96A45;text-decoration-thickness:.05em;text-underline-offset:.09em}
+@media(min-width:741px){html:lang(en) .hero h1{font-size:clamp(38px,5vw,72px)}}
 </style>
-<header id="top"><a class="logo" href="#top">ClassApp</a><nav><a href="#archive" data-i="0">Arhiv</a><a href="#roles" data-i="1">Vloge</a><a class="signin" data-i="25" href="https://classapp-admin-production.up.railway.app/">Prijava za šole</a><button type="button" lang="en">English</button></nav></header>
+<body>
+<div id="gate"><form novalidate>
+<div class="row"><span class="logo">ClassApp</span><button class="lang" type="button" lang="en">English</button></div>
+<h1 data-i="26">Predogled strani</h1>
+<label for="pin" data-i="27">Za ogled predstavitve vnesi štirimestno kodo.</label>
+<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required aria-describedby="notice">
+<p id="notice" role="alert" hidden data-i="28">Napačna koda. Poskusi znova.</p>
+<button class="cta" type="submit" data-i="29">Odpri predstavitev</button>
+<noscript>Za ogled omogoči JavaScript. Please enable JavaScript.</noscript>
+</form></div>
+<div id="preview" hidden><header id="top" tabindex="-1"><a class="logo" href="#top">ClassApp</a><nav><a href="#archive" data-i="0">Arhiv</a><a href="#roles" data-i="1">Vloge</a><a class="signin" data-i="25" href="https://classapp-admin-production.up.railway.app/">Prijava za šole</a><button type="button" lang="en">English</button></nav></header>
 <main><section class="hero"><div><small data-i="2">Digitalni šolski arhiv</small>
 <h1 data-i="24">Naš razred.<br><em>Naši spomini.</em></h1>
 <p data-i="3">Od prvega šolskega dne do zadnjega izleta. ClassApp združuje razredne fotografije, dogodke in albume po šolskih letih.</p>
 <a class="cta" href="#archive" data-i="4">Spoznaj arhiv　↓</a></div>
 <svg viewBox="0 0 510 460" aria-hidden="true">
-<rect width="510" height="460" rx="38" fill="#cfe5db"/>
-<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.2" fill="#8bbcaf"/></pattern>
+<rect width="510" height="460" rx="38" fill="#EBF0FA"/>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.2" fill="#b6c4d8"/></pattern>
 <rect width="510" height="460" rx="38" fill="url(#dots)"/>
-<g transform="rotate(-10 250 220)"><rect x="76" y="46" width="315" height="365" rx="17" fill="#123d43"/><rect x="76" y="36" width="315" height="364" rx="17" fill="#10695e"/><path d="M111 36V400" stroke="#15474a" stroke-width="4"/><text x="146" y="98" fill="#fff5ce" font-family="Georgia" font-size="29">2025 / 26</text>
-<path d="M64 72h28" stroke="#ffcb78" stroke-width="9" stroke-linecap="round"/><path d="M64 114h28" stroke="#ffcb78" stroke-width="9" stroke-linecap="round"/><path d="M64 156h28" stroke="#ffcb78" stroke-width="9" stroke-linecap="round"/><path d="M64 198h28" stroke="#ffcb78" stroke-width="9" stroke-linecap="round"/><path d="M64 240h28" stroke="#ffcb78" stroke-width="9" stroke-linecap="round"/><path d="M64 282h28" stroke="#ffcb78" stroke-width="9" stroke-linecap="round"/><path d="M64 324h28" stroke="#ffcb78" stroke-width="9" stroke-linecap="round"/><path d="M64 366h28" stroke="#ffcb78" stroke-width="9" stroke-linecap="round"/></g>
-<g transform="rotate(8 290 240)"><rect x="140" y="122" width="304" height="263" fill="#132f40" opacity=".23"/><rect x="136" y="115" width="304" height="263" fill="#fffdf8"/>
-<path fill="#94d5dc" d="M150 129H426V326H150z"/><circle cx="357" cy="182" r="33" fill="#ffd069"/>
-<path fill="#38758a" d="M150 242L231 158L314 239L382 196L426 235V326H150Z"/><path fill="white" d="M199 191L231 158L267 193L239 184L224 196L218 184Z"/>
-<path fill="#174654" d="M150 225Q247 301 426 223V326H150Z"/><path fill="#f3b84e" d="M150 304Q240 247 426 290V326H150Z"/>
-<path fill="#ee784f" d="M242 302L290 235L342 302Z"/><path fill="#9d4036" d="M290 235L342 302H378L329 235Z"/><path fill="#163749" d="M269 302L290 256L305 302Z"/>
-<path fill="#10695e" d="M156 288L187 209L219 288H196V310H179V288Z"/>
+<g transform="rotate(-10 250 220)"><rect x="76" y="46" width="315" height="365" rx="17" fill="#0D1421"/><rect x="76" y="36" width="315" height="364" rx="17" fill="#142F5C"/><path d="M111 36V400" stroke="#0D1421" stroke-width="4"/><text x="146" y="98" fill="#EBF0FA" font-family="Georgia" font-size="29">2025 / 26</text>
+<path d="M64 72h28" stroke="#ffb397" stroke-width="9" stroke-linecap="round"/><path d="M64 114h28" stroke="#ffb397" stroke-width="9" stroke-linecap="round"/><path d="M64 156h28" stroke="#ffb397" stroke-width="9" stroke-linecap="round"/><path d="M64 198h28" stroke="#ffb397" stroke-width="9" stroke-linecap="round"/><path d="M64 240h28" stroke="#ffb397" stroke-width="9" stroke-linecap="round"/><path d="M64 282h28" stroke="#ffb397" stroke-width="9" stroke-linecap="round"/><path d="M64 324h28" stroke="#ffb397" stroke-width="9" stroke-linecap="round"/><path d="M64 366h28" stroke="#ffb397" stroke-width="9" stroke-linecap="round"/></g>
+<g transform="rotate(8 290 240)"><rect x="140" y="122" width="304" height="263" fill="#0D1421" opacity=".23"/><rect x="136" y="115" width="304" height="263" fill="#ffffff"/>
+<path fill="#bcd9f3" d="M150 129H426V326H150z"/><circle cx="357" cy="182" r="33" fill="#ffd069"/>
+<path fill="#557fbd" d="M150 242L231 158L314 239L382 196L426 235V326H150Z"/><path fill="white" d="M199 191L231 158L267 193L239 184L224 196L218 184Z"/>
+<path fill="#283e5f" d="M150 225Q247 301 426 223V326H150Z"/><path fill="#f3b84e" d="M150 304Q240 247 426 290V326H150Z"/>
+<path fill="#D96A45" d="M242 302L290 235L342 302Z"/><path fill="#9d4036" d="M290 235L342 302H378L329 235Z"/><path fill="#142F5C" d="M269 302L290 256L305 302Z"/>
+<path fill="#142F5C" d="M156 288L187 209L219 288H196V310H179V288Z"/>
 <text x="288" y="359" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="22" data-i="5">Šola v naravi</text>
 <path fill="#ffdc8d" opacity=".9" d="M233 99H341L335 130H225Z"/></g>
-<path fill="#fa9065" d="M425 35L434 66L465 75L434 84L425 115L416 84L385 75L416 66Z"/>
+<path fill="#D96A45" d="M425 35L434 66L465 75L434 84L425 115L416 84L385 75L416 66Z"/>
 </svg></section>
 <div class="dark"><section id="archive"><small data-i="6">01 / Arhiv</small><h2 data-i="7">Se spomniš tistega izleta?</h2><div class="grid">
 <article><small>2025 / 26</small><h3 data-i="8">Šolsko leto</h3><p data-i="9">Začni pri šolskem letu in razredu. Tako najdeš pravo skupino tudi takrat, ko se je razred že spremenil.</p></article>
@@ -45,11 +71,22 @@ article{border-top:1px solid #889e9f;padding-top:22px}h3{font-size:23px;margin:6
 <div class="grid"><article><h3 data-i="16">Učenci</h3><p data-i="17">V aplikaciji si ogledajo fotografije in albume, do katerih imajo dostop.</p></article>
 <article><h3 data-i="18">Učitelji</h3><p data-i="19">Pri delu s svojimi razredi povezujejo dogodke in fotografije s šolskim letom.</p></article>
 <article><h3 data-i="20">Šola</h3><p data-i="21">Šolski administrator skrbi za razrede in uporabniške račune svoje šole.</p></article></div></section></main>
-<footer><span data-i="22">Prikaz je izmišljen. Šolski arhivi niso javni.</span><a href="#top" data-i="23">Na vrh ↑</a></footer>
+<footer><span data-i="22">Prikaz je izmišljen. Šolski arhivi niso javni.</span><a href="#top" data-i="23">Na vrh ↑</a></footer></div>
 <script>
-const button=document.querySelector('button');
-const translations=[["Arhiv","Archive"],["Vloge","Roles"],["Digitalni šolski arhiv","Digital school archive"],["Od prvega šolskega dne do zadnjega izleta. ClassApp združuje razredne fotografije, dogodke in albume po šolskih letih.","From the first day of school to the last class trip. ClassApp brings class photos, events and albums together by school year."],["Spoznaj arhiv　↓","Discover the archive　↓"],["Šola v naravi","School camp"],["01 / Arhiv","01 / Archive"],["Se spomniš tistega izleta?","Remember that class trip?"],["Šolsko leto","School year"],["Začni pri šolskem letu in razredu. Tako najdeš pravo skupino tudi takrat, ko se je razred že spremenil.","Start with a school year and class to find the right group even after classmates have moved on."],["Dogodek","Event"],["Je bil to pohod ali šola v naravi? Ime dogodka in datum pomagata najti pravi dan.","Was it a hike or school camp? The event name and date help you find the day you remember."],["Album","Album"],["Od jutranjega zbora do večera ob ognju. Fotografije istega dogodka si ogledaš skupaj v albumu.","From the morning roll call to the evening campfire, browse photos from the same event in one album."],["02 / Vloge","02 / Roles"],["Kdo lahko vidi spomine?","Who can see the memories?"],["Učenci","Students"],["V aplikaciji si ogledajo fotografije in albume, do katerih imajo dostop.","Students can view photos and albums shared with them in the app."],["Učitelji","Teachers"],["Pri delu s svojimi razredi povezujejo dogodke in fotografije s šolskim letom.","Teachers connect class events and photos to the school year."],["Šola","School"],["Šolski administrator skrbi za razrede in uporabniške račune svoje šole.","School administrators manage classes and accounts for their own school."],["Prikaz je izmišljen. Šolski arhivi niso javni.","Illustrative example. School archives are private."],["Na vrh ↑","Back to top ↑"],["Naš razred.<br><em>Naši spomini.</em>","Our class.<br><em>Our memories.</em>"],["Prijava za šole","School sign-in"]];
+const switches=document.querySelectorAll('button[type="button"]');
+const gate=document.querySelector('#gate'),preview=document.querySelector('#preview'),pin=document.querySelector('#pin'),notice=document.querySelector('#notice');
+const translations=[["Arhiv","Archive"],["Vloge","Roles"],["Digitalni šolski arhiv","Digital school archive"],["Od prvega šolskega dne do zadnjega izleta. ClassApp združuje razredne fotografije, dogodke in albume po šolskih letih.","From the first day of school to the last class trip. ClassApp brings class photos, events and albums together by school year."],["Spoznaj arhiv　↓","Discover the archive　↓"],["Šola v naravi","School camp"],["01 / Arhiv","01 / Archive"],["Se spomniš tistega izleta?","Remember that class trip?"],["Šolsko leto","School year"],["Začni pri šolskem letu in razredu. Tako najdeš pravo skupino tudi takrat, ko se je razred že spremenil.","Start with a school year and class to find the right group even after classmates have moved on."],["Dogodek","Event"],["Je bil to pohod ali šola v naravi? Ime dogodka in datum pomagata najti pravi dan.","Was it a hike or school camp? The event name and date help you find the day you remember."],["Album","Album"],["Od jutranjega zbora do večera ob ognju. Fotografije istega dogodka si ogledaš skupaj v albumu.","From the morning roll call to the evening campfire, browse photos from the same event in one album."],["02 / Vloge","02 / Roles"],["Kdo lahko vidi spomine?","Who can see the memories?"],["Učenci","Students"],["V aplikaciji si ogledajo fotografije in albume, do katerih imajo dostop.","Students can view photos and albums shared with them in the app."],["Učitelji","Teachers"],["Pri delu s svojimi razredi povezujejo dogodke in fotografije s šolskim letom.","Teachers connect class events and photos to the school year."],["Šola","School"],["Šolski administrator skrbi za razrede in uporabniške račune svoje šole.","School administrators manage classes and accounts for their own school."],["Prikaz je izmišljen. Šolski arhivi niso javni.","Illustrative example. School archives are private."],["Na vrh ↑","Back to top ↑"],["Naš razred.<br><em>Naši spomini.</em>","Our class.<br><em>Our memories.</em>"],["Prijava za šole","School sign-in"],["Predogled strani","Website preview"],["Za ogled predstavitve vnesi štirimestno kodo.","Enter the four-digit code to preview ClassApp."],["Napačna koda. Poskusi znova.","Incorrect code. Please try again."],["Odpri predstavitev","Open preview"]];
 const pairs=[...document.querySelectorAll('[data-i]')].map(e=>[e,translations[e.dataset.i]]);
-function render(){const en=location.search==='?lang=en';document.documentElement.lang=en?'en':'sl';button.lang=en?'sl':'en';button.textContent=en?'Slovenščina':'English';document.title=en?'ClassApp · School memories':'ClassApp · Šolski spomini';for(const [e,t] of pairs)e.innerHTML=t[+en]}
-button.onclick=()=>{history.replaceState(null,'',location.href.split(/[?#]/)[0]+(document.documentElement.lang==='sl'?'?lang=en':''));render()};render()
-</script></html>
+function render(){const en=location.search==='?lang=en';document.documentElement.lang=en?'en':'sl';for(const button of switches){button.lang=en?'sl':'en';button.textContent=en?'Slovenščina':'English'}document.title=en?'ClassApp · School memories':'ClassApp · Šolski spomini';for(const [e,t] of pairs)e.innerHTML=t[+en]}
+for(const button of switches)button.onclick=()=>{history.replaceState(null,'',location.href.split(/[?#]/)[0]+(document.documentElement.lang==='sl'?'?lang=en':''));render()};render()
+;
+pin.oninput=()=>{notice.hidden=true;pin.removeAttribute('aria-invalid')};
+gate.querySelector('form').onsubmit=event=>{
+  event.preventDefault();
+  if(pin.value!=='1111'){
+    notice.hidden=false;pin.setAttribute('aria-invalid','true');pin.focus();pin.select();return;
+  }
+  pin.value='';gate.hidden=true;preview.hidden=false;
+  document.querySelector('#top').focus();window.scrollTo(0,0);
+};
+</script></body></html>
